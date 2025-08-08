@@ -1,0 +1,20 @@
+{
+  "name": "stratopilot-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web && npm run build -w packages/cli",
+    "cli": "node packages/cli/dist/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "tsx": "^4.17.0",
+    "typescript": "^5.5.4"
+  }
+}
+
